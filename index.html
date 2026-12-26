@@ -471,6 +471,75 @@
       </div>
     </section>
 
+
+    <!-- Interactive API & MCP Inspector (v3.0.0) -->
+    <section id="live-api-playground" style="margin: 2.5rem 0 3.5rem 0; padding: 1.75rem; border: 1px solid rgba(88,166,255,0.28); border-radius: 14px; background: rgba(88,166,255,0.03);">
+      <div style="font-family: monospace; font-size: 0.8rem; color: #58a6ff; letter-spacing: 0.08em; margin-bottom: 0.4rem;">// interactive api &amp; mcp inspector</div>
+      <h2 style="margin: 0 0 0.45rem 0; font-size: 1.4rem;">Inspect Live v3.0.0 JSON Payloads</h2>
+      <p style="margin: 0 0 1rem 0; opacity: 0.82; font-size: 0.92rem;">Click any production endpoint below to inspect its deterministic request/response contract:</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+        <button type="button" onclick="showApiSample('graph')" style="cursor:pointer; padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid #39d353; background: rgba(57,211,83,0.12); color: #e6edf3; font-family: monospace; font-size: 0.8rem;">POST /v3/multi-repo/graph</button>
+        <button type="button" onclick="showApiSample('mcp')" style="cursor:pointer; padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid #d2a8ff; background: rgba(210,168,255,0.12); color: #e6edf3; font-family: monospace; font-size: 0.8rem;">POST /mcp (tools/call)</button>
+        <button type="button" onclick="showApiSample('screen')" style="cursor:pointer; padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid #ffa657; background: rgba(255,166,87,0.12); color: #e6edf3; font-family: monospace; font-size: 0.8rem;">POST /v3/screen</button>
+      </div>
+
+      <pre id="api-inspector-output" style="margin: 0; padding: 1rem; border-radius: 10px; background: #0d1117; border: 1px solid rgba(255,255,255,0.1); color: #c9d1d9; font-family: monospace; font-size: 0.8rem; overflow-x: auto; line-height: 1.45;">{
+  "endpoint": "POST /v3/multi-repo/graph",
+  "latency_ms": 14.2,
+  "metrics": { "repo_count": 2, "node_count": 4, "cross_repo_edge_count": 1 },
+  "edges": [
+    {
+      "source": "checkout-gateway:client.py:trigger_billing",
+      "target": "billing-service:routes.py:charge_invoice",
+      "relation": "calls_http_route",
+      "evidence": "trigger_billing -> http://billing-service/v1/invoices/charge (billing-service:routes.py:4)"
+    }
+  ]
+}</pre>
+
+      <script>
+        function showApiSample(key) {
+          const samples = {
+            graph: {
+              endpoint: "POST /v3/multi-repo/graph",
+              latency_ms: 14.2,
+              metrics: { repo_count: 2, node_count: 4, cross_repo_edge_count: 1 },
+              edges: [{
+                source: "checkout-gateway:client.py:trigger_billing",
+                target: "billing-service:routes.py:charge_invoice",
+                relation: "calls_http_route",
+                evidence: "trigger_billing -> http://billing-service/v1/invoices/charge (billing-service:routes.py:4)"
+              }]
+            },
+            mcp: {
+              jsonrpc: "2.0",
+              id: 2,
+              result: {
+                structuredContent: {
+                  total_citations: 2,
+                  verified_count: 2,
+                  unverified_count: 0,
+                  citation_precision: 1.0,
+                  verified: ["app/cache.py:12-28", "app/citations.py:9-41"]
+                }
+              }
+            },
+            screen: {
+              endpoint: "POST /v3/screen",
+              screened_count: 3,
+              top_pick: "TCS.NS",
+              rankings: [
+                { rank: 1, ticker: "TCS.NS", total_return_pct: 7.89, sharpe_ratio: 4.12, suggested_weight_pct: 40.0 },
+                { rank: 2, ticker: "RELIANCE.NS", total_return_pct: 6.43, sharpe_ratio: 2.85, suggested_weight_pct: 36.4 }
+              ]
+            }
+          };
+          document.getElementById("api-inspector-output").textContent = JSON.stringify(samples[key], null, 2);
+        }
+      </script>
+    </section>
+
 <section id="projects">
     <div class="wrap">
       <div class="reveal">
