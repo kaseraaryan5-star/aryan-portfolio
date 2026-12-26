@@ -416,7 +416,62 @@
     </div>
   </section>
 
-  <section id="projects">
+  
+    <!-- Interactive Architecture Blueprint & Engineering Benchmarks -->
+    <section id="architecture" style="margin: 3.5rem 0; padding: 1.75rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; background: rgba(255,255,255,0.02);">
+      <div style="font-family: monospace; font-size: 0.8rem; color: #39d353; letter-spacing: 0.08em; margin-bottom: 0.4rem;">// architecture &amp; benchmarks</div>
+      <h2 style="margin: 0 0 0.5rem 0; font-size: 1.45rem;">Production Request Lifecycle (v3.0.0)</h2>
+      <p style="margin: 0 0 1.25rem 0; opacity: 0.82; font-size: 0.95rem;">How every query moves through rate limiting, Redis caching, hybrid retrieval, deterministic verification, and SSE streaming:</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.65rem; margin-bottom: 1.4rem;">
+        <div style="padding: 0.85rem; border: 1px solid rgba(57,211,83,0.35); border-radius: 10px; background: rgba(57,211,83,0.06);">
+          <div style="font-family: monospace; font-size: 0.72rem; color: #39d353;">01 · INGRESS</div>
+          <div style="font-weight: 600; font-size: 0.9rem; margin-top: 0.2rem;">FastAPI + MCP</div>
+          <div style="font-size: 0.78rem; opacity: 0.78; margin-top: 0.2rem;">Async routes, JSON-RPC 2.0 &amp; 429 rate limit</div>
+        </div>
+        <div style="padding: 0.85rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;">
+          <div style="font-family: monospace; font-size: 0.72rem; color: #58a6ff;">02 · CACHE</div>
+          <div style="font-weight: 600; font-size: 0.9rem; margin-top: 0.2rem;">Upstash Redis</div>
+          <div style="font-size: 0.78rem; opacity: 0.78; margin-top: 0.2rem;">SHA-256 query keys + auto-invalidation</div>
+        </div>
+        <div style="padding: 0.85rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;">
+          <div style="font-family: monospace; font-size: 0.72rem; color: #d2a8ff;">03 · RETRIEVAL</div>
+          <div style="font-weight: 600; font-size: 0.9rem; margin-top: 0.2rem;">AST + RRF Hybrid</div>
+          <div style="font-size: 0.78rem; opacity: 0.78; margin-top: 0.2rem;">Qdrant + pgvector HNSW + tsvector fusion</div>
+        </div>
+        <div style="padding: 0.85rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;">
+          <div style="font-family: monospace; font-size: 0.72rem; color: #ffa657;">04 · VERIFY</div>
+          <div style="font-weight: 600; font-size: 0.9rem; margin-top: 0.2rem;">Hard Guardrails</div>
+          <div style="font-size: 0.78rem; opacity: 0.78; margin-top: 0.2rem;">Citation-span check, quote check &amp; injection filter</div>
+        </div>
+        <div style="padding: 0.85rem; border: 1px solid rgba(57,211,83,0.35); border-radius: 10px; background: rgba(57,211,83,0.06);">
+          <div style="font-family: monospace; font-size: 0.72rem; color: #39d353;">05 · EGRESS</div>
+          <div style="font-weight: 600; font-size: 0.9rem; margin-top: 0.2rem;">SSE + CI Suite</div>
+          <div style="font-size: 0.78rem; opacity: 0.78; margin-top: 0.2rem;">Token streaming, TTFT logs &amp; 46+ pytest checks</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 700; color: #39d353;">53% → 71%</div>
+          <div style="font-size: 0.8rem; opacity: 0.8;">Top-1 code retrieval (AST vs fixed chunking)</div>
+        </div>
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 700; color: #58a6ff;">46+ Tests</div>
+          <div style="font-size: 0.8rem; opacity: 0.8;">Automated Pytest + GitHub Actions CI gates</div>
+        </div>
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 700; color: #d2a8ff;">3 Live Skills</div>
+          <div style="font-size: 0.8rem; opacity: 0.8;">Published on Agensi.io for Claude Code &amp; Cursor</div>
+        </div>
+        <div>
+          <div style="font-size: 1.35rem; font-weight: 700; color: #ffa657;">0 Hallucinated</div>
+          <div style="font-size: 0.8rem; opacity: 0.8;">Unverified line spans or quotes dropped deterministically</div>
+        </div>
+      </div>
+    </section>
+
+<section id="projects">
     <div class="wrap">
       <div class="reveal">
         <div class="eyebrow">// projects</div>
