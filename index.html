@@ -436,7 +436,7 @@
           <h3 style="margin:0; font-size:1.15rem;">04 · EvalGate (LLM Guardrail &amp; Faithfulness CI Gate)</h3>
           <a href="https://github.com/kaseraaryan5-star/evalgate" target="_blank" rel="noopener" style="font-family:monospace; font-size:0.85rem; color:#58a6ff;">GitHub Repo ↗</a>
         </div>
-        <p style="margin:0.55rem 0 0 0; opacity:0.85; font-size:0.93rem;">Zero-latency pre-flight prompt-injection firewall, regex PII/secret redactor, and token-level RAG groundedness gate with FastAPI, Docker, and automated Pytest CI.</p>
+        <p style="margin:0.55rem 0 0 0; opacity:0.85; font-size:0.93rem;">Sub-millisecond (&lt;0.07 ms p95) prompt-injection firewall, regex PII/secret redactor, and token-level RAG groundedness gate (10/10 PII &amp; rule-based injection catch) with FastAPI, Docker, and Pytest CI.</p>
       </article>
 
     <!-- Interactive Architecture Blueprint & Engineering Benchmarks -->
@@ -475,8 +475,8 @@
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08);">
         <div>
-          <div style="font-size: 1.35rem; font-weight: 700; color: #39d353;">53% → 71%</div>
-          <div style="font-size: 0.8rem; opacity: 0.8;">Top-1 code retrieval (AST vs fixed chunking)</div>
+          <div style="font-size: 1.35rem; font-weight: 700; color: #39d353;">32% → 58%</div>
+          <div style="font-size: 0.8rem; opacity: 0.8;">Top-1 code retrieval (50-q eval, AST vs fixed)</div>
         </div>
         <div>
           <div style="font-size: 1.35rem; font-weight: 700; color: #58a6ff;">46+ Tests</div>
@@ -578,7 +578,7 @@
         </article>
         <article class="card reveal">
           <h3>Ask the Repo (v3.0.0)</h3>
-          <p>AST-chunked Python codebase RAG with deterministic citation-span verification, GitHub permalinks, async FastAPI SSE streaming, Upstash Redis caching, sliding-window rate limiting, and Docker CI—lifting top-1 retrieval from 53% to 71%.</p>
+          <p>AST-chunked Python codebase RAG with deterministic citation-span verification, GitHub permalinks, async FastAPI SSE streaming, Upstash Redis caching, sliding-window rate limiting, and Docker CI—lifting top-1 retrieval from 32.0% to 58.0% (+26 pp, 50-q eval).</p>
           <div class="stack"><span>FastAPI</span><span>AST RAG</span><span>Qdrant</span><span>Redis</span><span>Pytest CI</span></div>
           <a href="https://aryan-ask-the-repo.streamlit.app" target="_blank" rel="noopener">Live demo →</a>
           <a href="https://github.com/kaseraaryan5-star/ask-the-repo" target="_blank" rel="noopener" style="margin-left:16px">View on GitHub →</a>
